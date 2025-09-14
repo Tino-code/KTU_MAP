@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "KTU Campus Map",
+    "slug": "ktu-campus-map",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "android"],
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#2E7D32"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ktu.campusmap",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs location access to provide navigation services.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs location access to provide navigation services.",
+        "NSCameraUsageDescription": "This app needs camera access to capture 360° panoramas.",
+        "NSPhotoLibraryUsageDescription": "This app needs photo library access to save and share panoramas."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2E7D32"
+      },
+      "package": "com.ktu.campusmap",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow KTU Campus Map to use your location to provide navigation services."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow KTU Campus Map to access your camera to capture 360° panoramas."
+        }
+      ]
+    ]
+  }
+}
+
+
