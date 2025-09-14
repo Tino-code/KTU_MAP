@@ -1,10 +1,25 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 
 // Base API configuration
-const API_BASE_URL = __DEV__ 
-  ? 'http://192.168.158.126:3000/api' 
-  : 'https://your-production-api.com/api';
+const resolveDevApiBaseUrl = () => {
+  const envUrl = process.env.EXPO_PUBLIC_API_URL || Constants.expoConfig?.extra?.apiUrl;
+  if (envUrl) return envUrl;
+
+  const hostUri = Constants.expoConfig?.hostUri || Constants.manifest?.hostUri || '';
+  let host = hostUri.split(':')[0];
+  if (!host || host === 'undefined') host = 'localhost';
+  if (Platform.OS === 'android' && (host === 'localhost' || host === '127.0.0.1')) {
+    host = '10.0.2.2';
+  }
+  return `http://${host}:3000/api`;
+};
+
+const API_BASE_URL = __DEV__
+  ? resolveDevApiBaseUrl()
+  : (process.env.EXPO_PUBLIC_API_URL || 'https://your-production-api.com/api');
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
